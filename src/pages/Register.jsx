@@ -1,5 +1,5 @@
 import { useState } from "react";
-import {Link} from 'react-router-dom'
+import { Link} from  "react-router-dom";
 
 export default function Register() {
   const [formData, setFormData] = useState({
@@ -9,7 +9,6 @@ export default function Register() {
   });
   const [message, setMessage] = useState("");
 
-  // Handle input change
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -17,16 +16,13 @@ export default function Register() {
     });
   };
 
-  // Handle form submit
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
       const res = await fetch("http://localhost:5000/api/users/register", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
 
@@ -44,46 +40,55 @@ export default function Register() {
   };
 
   return (
-    <div style={{ maxWidth: "400px", margin: "2rem auto" }}>
-      <h2>Register</h2>
-      <button><Link to="/Login">Login</Link></button>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-          style={{ display: "block", margin: "10px 0", width: "100%" }}
-        />
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-gray-900 to-brown-800">
+      <div className="bg-white/10 backdrop-blur-md shadow-xl rounded-2xl p-10 w-full max-w-md border border-white/20">
+        <h2 className="text-3xl font-bold text-center text-white mb-6">
+          Create an Account
+        </h2>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-          style={{ display: "block", margin: "10px 0", width: "100%" }}
-        />
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <input
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+            className="w-full px-4 py-2 rounded-md bg-white/20 text-white placeholder-gray-300 border border-gray-500 focus:outline-none focus:ring-2 focus:ring-brown-400"
+          />
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-          style={{ display: "block", margin: "10px 0", width: "100%" }}
-        />
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            value={formData.email}
+            onChange={handleChange}
+            required
+            className="w-full px-4 py-2 rounded-md bg-white/20 text-white placeholder-gray-300 border border-gray-500 focus:outline-none focus:ring-2 focus:ring-brown-400"
+          />
 
-        <button type="submit" style={{ marginTop: "10px" }}>
-          Register
-        </button>
-      </form>
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            value={formData.password}
+            onChange={handleChange}
+            required
+            className="w-full px-4 py-2 rounded-md bg-white/20 text-white placeholder-gray-300 border border-gray-500 focus:outline-none focus:ring-2 focus:ring-brown-400"
+          />
 
-      {message && <p>{message}</p>}
+          <button
+            type="submit"
+            className="w-full bg-gradient-to-r from-brown-600 to-brown-700 text-white font-semibold py-2 rounded-md shadow-md hover:from-brown-700 hover:to-brown-800 transition"
+          >
+            Register
+          </button>
+        </form>
+
+        {message && (
+          <p className="text-center mt-4 text-white font-medium">{message}</p>
+        )}
+      </div>
     </div>
   );
 }
