@@ -6,7 +6,7 @@ function Home() {
       <div className="bg-white rounded-2xl shadow-2xl p-10 max-w-lg text-center">
         {/* Title */}
         <h1 className="text-4xl font-extrabold text-gray-800 mb-4">
-          Welcome to <span className="text-indigo-600">Kenny Store</span>
+          Welcome to <span className="text-indigo-600">Kenny Store we love you</span>
         </h1>
 
         {/* Subtitle */}
