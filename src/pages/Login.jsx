@@ -18,7 +18,7 @@ export default function Login() {
     e.preventDefault();
 
     try {
-      const res = await fetch("http://localhost:5000/api/users/login", {
+      const res = await fetch("https://authentication-og07.onrender.com/api/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
